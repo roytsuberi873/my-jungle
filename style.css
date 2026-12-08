@@ -1,0 +1,98 @@
+/* ===== הגדרות כלליות לכל הדף ===== */
+body {
+    margin: 0;                              /* מבטל רווח ברירת מחדל מסביב לדף */
+    font-family: Arial, sans-serif;         /* גופן */
+    background: linear-gradient(#1b5e20, #4caf50); /* רקע ירוק מדורג, כמו ג'ונגל */
+    color: white;                           /* צבע טקסט */
+    text-align: center;                     /* ממרכז את כל הטקסט */
+    min-height: 100vh;                      /* הדף בגובה כל המסך לפחות */
+}
+
+/* ===== כותרת עליונה ===== */
+header {
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.3);   /* רקע שחור שקוף למחצה */
+}
+
+header h1 {
+    margin: 0;
+    font-size: 3rem;
+}
+
+/* ===== אזור החיות - Grid ===== */
+.jungle {
+    display: grid;                          /* מסדר את החיות ברשת */
+    grid-template-columns: repeat(4, 1fr);  /* 4 עמודות שוות */
+    gap: 20px;                              /* רווח בין החיות */
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;                         /* ממרכז את הרשת בדף */
+}
+
+/* ===== כרטיס של חיה ===== */
+.animal {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 15px;                    /* פינות מעוגלות */
+    padding: 15px;
+    cursor: pointer;                        /* סמן של יד - כדי שיהיה ברור שאפשר ללחוץ */
+    transition: transform 0.2s;             /* אנימציה חלקה כשהגודל משתנה */
+}
+
+/* כשהעכבר עומד על חיה - היא גדלה קצת */
+.animal:hover {
+    transform: scale(1.05);
+}
+
+/* מחלקה שה-JS יוסיף לחיה כשהיא משמיעה קול */
+.animal.playing {
+    transform: scale(1.1);
+    background-color: rgba(255, 235, 59, 0.5); /* צהוב */
+}
+
+.animal img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;                      /* התמונה ממלאת את המקום בלי להתעוות */
+    border-radius: 10px;
+}
+
+.animal p {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 10px 0 0;
+}
+
+/* האות של המקש - מעוצבת כמו מקש במקלדת */
+.key {
+    display: inline-block;
+    background-color: white;
+    color: #1b5e20;
+    padding: 2px 10px;
+    border-radius: 5px;
+    margin-left: 5px;
+}
+
+/* ===== תחתית ===== */
+footer {
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* ===== רספונסיביות - Media Queries ===== */
+
+/* טאבלט: מסך עד 900 פיקסלים - 2 עמודות */
+@media (max-width: 900px) {
+    .jungle {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* טלפון: מסך עד 500 פיקסלים - עמודה אחת */
+@media (max-width: 500px) {
+    .jungle {
+        grid-template-columns: 1fr;
+    }
+    header h1 {
+        font-size: 2rem;
+    }
+}
